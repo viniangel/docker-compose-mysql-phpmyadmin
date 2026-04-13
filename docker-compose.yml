@@ -1,0 +1,29 @@
+services:
+  bd-mysql:
+    container_name: bd-mysql
+    image: mysql:9.5
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: bd-base
+      MYSQL_PASSWORD: userpassword
+    ports:
+      - "3317:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+  bd-phpmyadmin:
+    container_name: bd-phpmyadmin
+    image: phpmyadmin/phpmyadmin
+    restart: always
+    depends_on:
+      - bd-mysql
+    ports: 
+      - "8352:80"
+    environment:
+      PMA_HOST: bd-mysql
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: root
+
+volumes:
+  mysql-data:
